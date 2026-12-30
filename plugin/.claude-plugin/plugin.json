@@ -1,0 +1,6 @@
+{
+  "name": "scribe",
+  "version": "0.1.0",
+  "description": "Take a module from idea to published design, then code it one milestone at a time",
+  "author": { "name": "darkskele" }
+}

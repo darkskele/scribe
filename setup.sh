@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds scribe's environment, scribe, from environment.yml with micromamba or conda, replacing
 # any earlier one, then installs scribe into it editable with the dependencies pyproject.toml pins.
-# Safe to rerun.
+# Links the scribe command into ~/.local/bin. Safe to rerun.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -24,3 +24,7 @@ else
 fi
 "$tool" run -n scribe python -m pip install --no-build-isolation -e "$here"
 "$tool" run -n scribe scribe --version
+
+mkdir -p ~/.local/bin
+ln -sf "$("$tool" run -n scribe python -c 'import sys; print(sys.prefix)')/bin/scribe" ~/.local/bin/scribe
+echo "scribe -> $(readlink ~/.local/bin/scribe)"
