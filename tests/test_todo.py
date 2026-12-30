@@ -77,3 +77,10 @@ def test_command_refuses_bad_docs_and_writes_nothing(repo, capsys):
     assert main(["todo", str(repo)]) == 1
     assert "scribe.toml: missing" in capsys.readouterr().err
     assert not (repo / "TODO.md").exists()
+
+
+def test_a_stub_with_old_docs_points_at_them(repo):
+    write(repo, "include/cds/buffer/b.hpp", "")
+    write(repo, "docs/buffer/index.md", "---\nkind: area\nstub: true\n---\n\n# buffer\n\nBuffers.\n")
+    write(repo, "docs/buffer/README.md", "# buffer\n")
+    assert "- [ ] Not yet adopted, its milestones are in [README.md](docs/buffer/README.md)\n" in text(repo)

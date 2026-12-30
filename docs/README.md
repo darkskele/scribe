@@ -22,12 +22,12 @@ The design is in `~/quant/notes/SCRIBE.md`. The milestones are kept here.
     - [x] ~~The hook that runs `scribe check` when Claude edits a doc.~~
     - [x] ~~The plugin that installs both, from a local marketplace in the repo.~~
 - [ ] 5. Pilot, cds. Done when cds's site and `TODO.md` show what its READMEs did, and nothing is lost.
+    - [x] ~~The `/adopt` skill, to document a repo and its modules from their code. Old docs allowed beside a stub until then.~~
     - [ ] `docs/queue`, `docs/buffer` and the top page in MyST, their current milestones, requirements and claims given IDs, states by hand.
     - [ ] Their `README.md` and `DECISIONS.md` replaced.
 - [x] ~~6. Context. Done when a chat started from a cds milestone's bundle can code it without reading anything else first.~~
     - [x] ~~`scribe context <module> [milestone]`, and the `/code` skill that loads it.~~
 - [ ] 7. Rollout
-    - [ ] The root skill, to start a repo, and the adopt skill, to document one from its code.
     - [ ] halln, then quant-platform.
     - [ ] plumb, its docs written after the fact, before its release.
     - [ ] devenv's `collect_todo` retired.

@@ -63,6 +63,7 @@ def config(repo: str, site: bool = False) -> dict:
         "html_show_copyright": False,
         "html_show_sourcelink": False,
         "html_copy_source": False,
+        "exclude_patterns": [p for f in schema.OLD for p in (f, f"**/{f}")],
         "myst_enable_extensions": ["colon_fence"],
         "needs_id_required": True,
         # scribe checks IDs against the page they sit on, with its own messages.
@@ -82,7 +83,7 @@ def config(repo: str, site: bool = False) -> dict:
     }
     if site:
         # Decisions are the agents', read from the docs, not shown to visitors.
-        c["exclude_patterns"] = [f"{schema.LEDGER}.md", f"**/{schema.LEDGER}.md"]
+        c["exclude_patterns"] += [f"{schema.LEDGER}.md", f"**/{schema.LEDGER}.md"]
         # needs.json and the schema report carry the time they were made. The export is its own command.
         c["needs_build_json"] = False
         c["needs_schema_validation_enabled"] = False

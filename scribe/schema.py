@@ -23,6 +23,9 @@ FRONT_MATTER = ("kind", "name", "stub", "published")
 PAGE = "index"
 LEDGER = "decisions"
 
+# Docs from before scribe, left beside a stub until its module is adopted. Never read.
+OLD = ("README.md", "DECISIONS.md")
+
 # Kind to the level-2 headings its page may hold, in the order they must appear.
 KINDS = {
     "area": ("Diagram", "Description", "Interface", "Milestones"),

@@ -362,3 +362,13 @@ def test_a_page_may_be_published_a_stub_may_not(repo):
     write(repo, "include/cds/buffer/b.hpp", "")
     write(repo, "docs/buffer/index.md", "---\nkind: area\nstub: true\npublished: true\n---\n\n# buffer\n\nBrief.\n")
     only(repo, "docs/buffer/index.md:1: a stub is not yet designed, so it is not published")
+
+
+def test_old_docs_stay_only_beside_a_stub(repo):
+    write(repo, "include/cds/buffer/b.hpp", "")
+    write(repo, "docs/buffer/index.md", "---\nkind: area\nstub: true\n---\n\n# buffer\n\nBrief.\n")
+    write(repo, "docs/buffer/README.md", "# buffer\n\n# two titles\n")
+    write(repo, "docs/buffer/DECISIONS.md", "1. One\n")
+    assert findings(repo) == []
+    write(repo, "docs/queue/README.md", "# queue\n")
+    only(repo, "docs/queue/README.md: old docs stay only beside a stub, this module's are index.md and decisions.md")

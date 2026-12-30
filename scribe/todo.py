@@ -91,7 +91,9 @@ def render(root: Path, cfg: Config, read: Read) -> str:
         page = pages[dir]
         body = lines("open", dir)
         if page.stub:
-            body = ["- [ ] Not yet designed"]
+            old = Path(page.path).with_name(schema.OLD[0])
+            body = [f"- [ ] Not yet adopted, its milestones are in [{old.name}]({old.as_posix()})"
+                    if (root / old).is_file() else "- [ ] Not yet designed"]
         if dir in notes:
             body += [*([""] if body else []), "In the code:", "", *notes[dir]]
         if body:

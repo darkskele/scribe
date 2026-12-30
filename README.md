@@ -25,6 +25,7 @@ In Claude Code, in a repo that holds a `scribe.toml`:
 | Command | Does |
 |---|---|
 | `/scribe:design <module or idea>` | talks a module through from idea to published design, or changes a published one with a decision |
+| `/scribe:adopt [module]` | documents code that already exists, the repo first and then a module at a time |
 | `/scribe:code <module> [milestone]` | sets the chat up to code one milestone |
 
 In a shell, from the repo's root:
