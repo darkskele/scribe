@@ -195,6 +195,11 @@ def _layout(root: Path, cfg: config.Config, read: Read) -> list[Finding]:
                 found.append(Finding(doc.path, 0, f"no {PAGE}.md beside these decisions"))
         else:
             found.append(Finding(doc.path, 0, f"a directory holds its page, {PAGE}.md, and its {LEDGER}.md, nothing else"))
+    for path in sorted(p for name in schema.OLD for p in (root / DOCS).rglob(name)):
+        page = read.page("" if path.parent == root / DOCS else path.parent.relative_to(root / DOCS).as_posix())
+        if page is None or not page.stub:
+            at = path.relative_to(root).as_posix()
+            found.append(Finding(at, 0, f"old docs stay only beside a stub, this module's are {PAGE}.md and {LEDGER}.md"))
     code = root / cfg.code
     dirs = {""} | {
         p.relative_to(code).as_posix()

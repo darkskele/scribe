@@ -9,7 +9,6 @@ Open milestones from every `docs/` README and every `@todo` in the code, by fold
     - [ ] `docs/queue`, `docs/buffer` and the top page in MyST, their current milestones, requirements and claims given IDs, states by hand.
     - [ ] Their `README.md` and `DECISIONS.md` replaced.
 - [ ] 7. Rollout
-    - [ ] The root skill, to start a repo, and the adopt skill, to document one from its code.
     - [ ] halln, then quant-platform.
     - [ ] plumb, its docs written after the fact, before its release.
     - [ ] devenv's `collect_todo` retired.
