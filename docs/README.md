@@ -11,25 +11,28 @@ The design is in `~/quant/notes/SCRIBE.md`. The milestones are kept here.
     - [x] ~~The bundled sphinx-needs configuration: types, kinds, fields, ID pattern, states, schema version.~~
     - [x] ~~`scribe.toml`.~~
     - [x] ~~`scribe check`: forms per kind, IDs, links and refinements, layout.~~
-- [ ] 2. Site. Done when the spike's site is rebuilt by scribe from a repo with nothing but MyST and `scribe.toml`.
-    - [ ] `scribe build` and `scribe serve`. Top page with the work list, a page per module, milestones expanding to their requirements and claims.
+- [x] ~~2. Site. Done when the spike's site is rebuilt by scribe from a repo with nothing but MyST and `scribe.toml`.~~
+    - [x] ~~`scribe build` and `scribe serve`. Top page with the work list, a page per module, milestones expanding to their requirements and claims.~~
 - [ ] 3. TODO. Done when a commit in the pilot repo regenerates and stages `TODO.md`.
-    - [ ] `scribe todo`, milestones and code `@todo`s.
-    - [ ] devenv's pre-commit hook runs it in place of `collect_todo` for a repo with a `scribe.toml`.
-- [ ] 4. Pilot, cds. Done when cds's site and `TODO.md` show what its READMEs did, and nothing is lost.
+    - [x] ~~`scribe todo`, milestones and code `@todo`s.~~
+    - [x] ~~devenv's pre-commit hook runs it in place of `collect_todo` for a repo with a `scribe.toml`.~~
+- [x] ~~4. Skills. Done when a new module is taken from an idea to a published design in one session, each stage passing `scribe check`.~~
+    - [x] ~~One `/design` skill covering every stage, idea to publish. Split only if it proves unwieldy.~~
+    - [x] ~~The skill drafts a decision entry for each change to a published design, the user approves it.~~
+    - [x] ~~The hook that runs `scribe check` when Claude edits a doc.~~
+    - [x] ~~The plugin that installs both, from a local marketplace in the repo.~~
+- [ ] 5. Pilot, cds. Done when cds's site and `TODO.md` show what its READMEs did, and nothing is lost.
     - [ ] `docs/queue`, `docs/buffer` and the top page in MyST, their current milestones, requirements and claims given IDs, states by hand.
     - [ ] Their `README.md` and `DECISIONS.md` replaced.
-- [ ] 5. Context. Done when a chat started from a cds milestone's bundle can code it without reading anything else first.
-    - [ ] `scribe context <module> [milestone]`.
-- [ ] 6. Plugin. Done when a new module is taken from an idea to a published design in one session, each stage passing `scribe check`.
-    - [ ] A skill per stage, a slash command to enter each, the check hook. A local marketplace in the repo.
+- [x] ~~6. Context. Done when a chat started from a cds milestone's bundle can code it without reading anything else first.~~
+    - [x] ~~`scribe context <module> [milestone]`, and the `/code` skill that loads it.~~
+- [ ] 7. Rollout
     - [ ] The root skill, to start a repo, and the adopt skill, to document one from its code.
-- [ ] 7. Ledger. Done when changing a published requirement without a decision is refused at commit.
-    - [ ] Publish, and the decision-per-change rule in `scribe check`.
-- [ ] 8. Rollout
     - [ ] halln, then quant-platform.
     - [ ] plumb, its docs written after the fact, before its release.
     - [ ] devenv's `collect_todo` retired.
+- [ ] Later, ledger enforcement, if entries get missed. Done when changing a published requirement without a decision is refused at commit.
+    - [ ] The decision-per-change rule in `scribe check`.
 - [ ] With square
     - [ ] `scribe export`.
     - [ ] States from evidence.

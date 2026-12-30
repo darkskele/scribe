@@ -354,3 +354,11 @@ def test_sphinx_warnings_are_findings(repo):
     edit(repo, QUEUE, "## Description", "## Description\n\n```{nosuchdirective}\n```\n")
     out = findings(repo)
     assert len(out) == 1 and out[0].startswith(f"{QUEUE}:") and "nosuchdirective" in out[0]
+
+
+def test_a_page_may_be_published_a_stub_may_not(repo):
+    edit(repo, QUEUE, "kind: area", "kind: area\npublished: true")
+    assert findings(repo) == []
+    write(repo, "include/cds/buffer/b.hpp", "")
+    write(repo, "docs/buffer/index.md", "---\nkind: area\nstub: true\npublished: true\n---\n\n# buffer\n\nBrief.\n")
+    only(repo, "docs/buffer/index.md:1: a stub is not yet designed, so it is not published")

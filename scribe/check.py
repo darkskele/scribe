@@ -72,12 +72,17 @@ class Read:
 
 
 def check(root: Path) -> list[Finding]:
+    return load(root)[0]
+
+
+def load(root: Path) -> tuple[list[Finding], config.Config | None, Read | None]:
+    """The findings, and what was read. Nothing is read when scribe.toml or docs/ is missing."""
     try:
         cfg = config.load(root)
     except config.ConfigError as e:
-        return [Finding(config.FILE, 0, str(e))]
+        return [Finding(config.FILE, 0, str(e))], None, None
     if not (root / DOCS).is_dir():
-        return [Finding(DOCS, 0, "missing, the docs live here")]
+        return [Finding(DOCS, 0, "missing, the docs live here")], None, None
 
     read = _read(root, cfg)
     found = read.found
@@ -85,7 +90,7 @@ def check(root: Path) -> list[Finding]:
     found += _layout(root, cfg, read)
     found += _forms(read)
     found += _needs(cfg, read, names)
-    return sorted(set(found))
+    return sorted(set(found)), cfg, read
 
 
 def _read(root: Path, cfg: config.Config) -> Read:
@@ -239,6 +244,8 @@ def _forms(read: Read) -> list[Finding]:
             found.append(Finding(at, page.titles[0], "no brief, a paragraph under the title"))
 
         if page.stub:
+            if "published" in page.meta:
+                found.append(Finding(at, 1, "a stub is not yet designed, so it is not published"))
             for title, line in page.sections:
                 found.append(Finding(at, line, f"a stub holds a title and a brief only, not {title!r}"))
             continue

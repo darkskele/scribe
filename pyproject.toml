@@ -22,6 +22,9 @@ scribe = "scribe.cli:main"
 [tool.setuptools]
 packages = ["scribe"]
 
+[tool.setuptools.package-data]
+scribe = ["static/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

@@ -17,7 +17,7 @@ STATED = ("milestone", "req", "claim")
 STATES = ("open", "underway", "done", "dropped")
 
 # Front matter a page may set.
-FRONT_MATTER = ("kind", "name", "stub")
+FRONT_MATTER = ("kind", "name", "stub", "published")
 
 # A module's directory holds its page and, beside it, its decisions, the ledger agents read.
 PAGE = "index"

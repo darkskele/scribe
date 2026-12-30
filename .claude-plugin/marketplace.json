@@ -1,0 +1,12 @@
+{
+  "name": "scribe",
+  "owner": { "name": "darkskele" },
+  "description": "scribe's Claude Code plugin",
+  "plugins": [
+    {
+      "name": "scribe",
+      "source": "./plugin",
+      "description": "Take a module from idea to published design, then code it one milestone at a time"
+    }
+  ]
+}
